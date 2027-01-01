@@ -1,5 +1,7 @@
 """Direct local SP548E integration for Home Assistant."""
 import asyncio
+from pathlib import Path
+from homeassistant.setup import async_when_setup
 from datetime import timedelta
 import logging
 
@@ -41,6 +43,22 @@ class Coordinator(DataUpdateCoordinator):
                 self.async_set_update_error(UpdateFailed(str(exc)))
                 raise HomeAssistantError(str(exc)) from exc
             self.async_set_updated_data(result)
+
+
+async def _register_card(hass, _domain):
+    from homeassistant.components.frontend import add_extra_js_url
+    from homeassistant.components.http import StaticPathConfig
+
+    url = "/avcx_sp548e/card.js"
+    path = str(Path(__file__).with_name("card.js"))
+    await hass.http.async_register_static_paths([StaticPathConfig(url, path, False)])
+    add_extra_js_url(hass, url + "?v=1.5.0")
+
+
+async def async_setup(hass, config):
+    # Register once per integration, including when frontend finishes loading later.
+    async_when_setup(hass, "frontend", _register_card)
+    return True
 
 
 async def async_setup_entry(hass,entry):

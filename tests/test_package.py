@@ -30,6 +30,13 @@ class PackageTests(unittest.TestCase):
             config = json.loads((COMPONENT / f"translations/{lang}.json").read_text())["config"]
             self.assertEqual(set(config["step"]), {"user", "manual", "confirm"})
 
+    def test_card_package(self):
+        manifest = json.loads((COMPONENT / "manifest.json").read_text())
+        self.assertIn("?v=" + manifest["version"], (COMPONENT / "__init__.py").read_text())
+        card = (COMPONENT / "card.js").read_text()
+        self.assertIn("window.customCards", card)
+        self.assertIn("getStubConfig", card)
+
     def test_identity_change(self):
         client = Client("10.0.0.10", "02:00:00:00:00:01")
         with patch.object(Client, "discover_mac", return_value="02:00:00:00:00:02"):

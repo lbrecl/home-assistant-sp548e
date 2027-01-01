@@ -23,6 +23,14 @@ La recherche SpNet démarre à l’ouverture de l’assistant. Elle utilise les 
 
 Une lumière RGB et des capteurs de diagnostic apparaissent. Laisser les effets expérimentaux désactivés pour commencer. Pour mettre à jour le composant, utiliser le Marketplace. Ne pas installer deux copies du même domaine. Sauvegarder Home Assistant avant une migration.
 
+## Carte intégrée · v1.5.0
+
+Après mise à jour, redémarrer Home Assistant puis actualiser le navigateur ou rouvrir Companion. Dans un tableau de bord modifiable, choisir **Modifier → Ajouter une carte → Par carte** et rechercher **AVCX SP548E**. Sélectionner le ruban si plusieurs sont présents et enregistrer. L’intégration charge la carte localement. Aucune ressource externe ni saisie YAML.
+
+La carte suit l’identifiant de l’appareil pour retrouver la lumière, même si son nom change. Toucher la tuile pour accéder aux effets si l’option expérimentale est active. Les commandes facultatives suivent le mode et l’effet. Elles restent visibles comme indisponibles dans la fiche système de l’appareil. Les cinq ambiances rappellent une couleur fixe et une luminosité. Extinction éteint le ruban.
+
+Une ancienne pile verticale reste indépendante. Ajouter d’abord la carte intégrée, la vérifier et retirer ensuite l’ancienne pile si souhaité. Les tableaux de bord existants restent intacts.
+
 ## Ce qui fonctionne
 
 - Marche, arrêt, couleur fixe et luminosité. La limite est de 84 sur 255 en niveau absolu. La jauge de Home Assistant affiche donc au maximum environ 33 % pour les commandes limitées.
