@@ -6,6 +6,10 @@ Intégration communautaire indépendante. Le profil testé est le SP548E SPI RGB
 
 ## Installation depuis le Marketplace
 
+[![Ouvrir AVCX SP548E dans le Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=lbrecl&repository=home-assistant-sp548e&category=integration)
+
+Ouvrir la fiche avec le bouton ci-dessus, puis continuer à l’étape 3. Si la redirection ne fonctionne pas, utiliser le dépôt GitHub comme suit.
+
 1. Dans Home Assistant 2026.11 ou ultérieur, ouvrir **Paramètres → Marketplace → Ajouter depuis un lien**. Utiliser un compte administrateur et autoriser la connexion GitHub si elle est demandée.
 2. Coller cette adresse et sélectionner **Intégration** si le choix est proposé.
 
