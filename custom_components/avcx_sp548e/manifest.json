@@ -1,0 +1,17 @@
+{
+  "domain": "avcx_sp548e",
+  "name": "AVCX SP548E",
+  "after_dependencies": [
+    "bluetooth"
+  ],
+  "codeowners": [
+    "@lbrecl"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/lbrecl/home-assistant-sp548e",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/lbrecl/home-assistant-sp548e/issues",
+  "requirements": [],
+  "version": "1.3.0"
+}

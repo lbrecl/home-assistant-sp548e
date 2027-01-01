@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SP548E en Wi-Fi local",
+        "description": "Indique l’adresse IPv4 locale du SP548E. Si tu laisses la MAC vide, vérifie celle détectée à l’étape suivante. Les effets peuvent clignoter. La musique règle son propre niveau.",
+        "data": {
+          "host": "Adresse IPv4",
+          "mac": "MAC Wi-Fi (facultative)",
+          "experimental": "Autoriser les effets expérimentaux et la musique"
+        }
+      },
+      "confirm": {
+        "title": "Confirmer le SP548E",
+        "description": "Vérifie le contrôleur détecté à {host} avec la MAC {mac}. Confirme uniquement si ces informations correspondent à ton ruban."
+      }
+    },
+    "error": {
+      "cannot_connect": "Vérifier IP, UDP 6454 et TCP 8587.",
+      "invalid_device": "Adresse, identité ou firmware incompatible."
+    },
+    "abort": {
+      "already_configured": "Contrôleur déjà configuré."
+    }
+  }
+}

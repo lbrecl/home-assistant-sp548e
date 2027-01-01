@@ -1,0 +1,26 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SP548E local Wi-Fi",
+        "description": "Enter the local IPv4 address. Leave the MAC blank to verify it on the next screen. Effects may flash. Music sets its own brightness.",
+        "data": {
+          "host": "IPv4 address",
+          "mac": "Wi-Fi MAC (optional)",
+          "experimental": "Allow experimental effects and music"
+        }
+      },
+      "confirm": {
+        "title": "Confirm SP548E",
+        "description": "Check the controller at {host} with MAC {mac}. Confirm only if it matches your strip."
+      }
+    },
+    "error": {
+      "cannot_connect": "Check IP, UDP 6454 and TCP 8587.",
+      "invalid_device": "Wrong address, device or firmware."
+    },
+    "abort": {
+      "already_configured": "Already configured."
+    }
+  }
+}

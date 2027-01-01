@@ -1,0 +1,33 @@
+# AVCX SP548E pour Home Assistant
+
+Pilote un contrôleur de ruban LED **SP548E** déjà connecté au Wi-Fi. Après installation, Home Assistant dialogue directement avec le contrôleur sur le réseau local. Le Mac, Node-RED et BanlanX peuvent rester fermés.
+
+Intégration communautaire indépendante. Le profil testé est le SP548E SPI RGB, code 0x63, type 06, firmware V3.0.19. Les autres profils sont refusés. Cette intégration ne provisionne pas le Wi-Fi et ne remplace pas le firmware.
+
+## Installation depuis le Marketplace
+
+1. Dans Home Assistant 2026.11 ou ultérieur, ouvrir **Paramètres → Marketplace → Ajouter depuis un lien**. Utiliser un compte administrateur et autoriser la connexion GitHub si elle est demandée.
+2. Coller cette adresse et sélectionner **Intégration** si le choix est proposé.
+
+   `https://github.com/lbrecl/home-assistant-sp548e`
+
+3. Ouvrir la fiche **AVCX SP548E**, installer puis redémarrer Home Assistant si demandé.
+4. Dans **Paramètres → Appareils et services → Ajouter une intégration**, rechercher **AVCX SP548E**.
+5. Saisir l’adresse IPv4 locale du contrôleur. Laisser le champ MAC vide pour détecter son adresse, la comparer avec celle indiquée par le routeur et confirmer. Une MAC renseignée manuellement est vérifiée avant l’ajout.
+
+Une lumière RGB et des capteurs de diagnostic apparaissent. Laisser les effets expérimentaux désactivés pour commencer. Pour mettre à jour le composant, utiliser le Marketplace. Ne pas installer deux copies du même domaine. Sauvegarder Home Assistant avant une migration.
+
+## Ce qui fonctionne
+
+- Marche, arrêt, couleur fixe et luminosité. La limite est de 84 sur 255 en niveau absolu. La jauge de Home Assistant affiche donc au maximum environ 33 % pour les commandes limitées.
+- Interrogation locale toutes les dix secondes. L’identification SpNet utilise UDP 6454 et les commandes SPTECH utilisent TCP 8587. Réserver une IP stable dans le routeur est conseillé.
+- Diagnostics de transition, mode, effet, source et durée TCP. Si Bluetooth est présent, lecture du cache d’annonces pour le signal. Aucune commande Bluetooth.
+- Les effets, la musique et les réglages associés sont expérimentaux. Certains peuvent clignoter. La musique contrôle sa propre luminosité. Le plafond logiciel ne garantit pas la puissance électrique du ruban.
+
+## Dépannage
+
+Si le contrôleur ne répond pas, vérifier la même adresse dans le routeur et dans Home Assistant, la disponibilité des ports et l’absence d’isolement entre les appareils. Ne pas ouvrir les ports sur Internet. En cas d’écart après une commande, relire l’état avant de réessayer.
+
+## Références
+
+Le protocole repose sur les observations du matériel et sur [UniLED, branche dev_v3](https://github.com/monty68/uniled/tree/897679f3f9e2f67180367bf5c9ef6fb17107f899/custom_components/uniled/lib). Les éléments issus de ce projet sont couverts par [la licence MIT de Phil M](custom_components/avcx_sp548e/LICENSE-UniLED.txt).
