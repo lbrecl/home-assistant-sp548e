@@ -34,6 +34,62 @@ class Client:
         self.host=self.local_ip(host)
         self.mac=mac.upper()
 
+    @staticmethod
+    def response_mac(data):
+        if (data.startswith(HEADER) and data[17:18] == b'\x63'
+                and data[26:32] == b'SP548E'
+                and data[19:25] not in (bytes(6), b'\xff'*6)):
+            return data[19:25].hex(':').upper()
+        return None
+
+    @classmethod
+    def discover(cls, adapters):
+        """One bounded SpNet search across enabled private IPv4 networks."""
+        networks = set()
+        for adapter in adapters:
+            if not adapter["enabled"]:
+                continue
+            for record in adapter["ipv4"]:
+                try:
+                    host = cls.local_ip(record["address"])
+                    net = ipaddress.IPv4Interface(f"{host}/{record['network_prefix']}").network
+                    cls.local_ip(str(net.network_address))
+                    cls.local_ip(str(net.broadcast_address))
+                except ValueError:
+                    continue
+                if net.prefixlen <= 30:
+                    networks.add(net)
+        if not networks:
+            return {}
+        found = {}
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+            sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+            sock.bind(("", 6454))
+            for _ in range(3):
+                sent = set()
+                for net in networks:
+                    try:
+                        sock.sendto(DISCOVERY, (str(net.broadcast_address), 6454))
+                    except OSError:
+                        continue
+                    sent.add(net)
+                deadline = time.monotonic() + 0.9
+                while sent and (remaining := deadline - time.monotonic()) > 0:
+                    sock.settimeout(remaining)
+                    try:
+                        data, (host, port) = sock.recvfrom(512)
+                    except TimeoutError:
+                        break
+                    mac = cls.response_mac(data)
+                    if port != 6454 or not mac:
+                        continue
+                    ip = ipaddress.IPv4Address(host)
+                    if any(net.network_address < ip < net.broadcast_address for net in sent):
+                        found.setdefault(mac, host)
+                if found or not sent:
+                    break
+        return found
+
     @classmethod
     def discover_mac(cls,host):
         host=cls.local_ip(host)
@@ -47,9 +103,8 @@ class Client:
                     data=sock.recv(512)
                 except TimeoutError:
                     continue
-                if (data.startswith(HEADER) and data[17:18]==b'\x63' and data[19:25] not in (bytes(6),b'\xff'*6)
-                    and data[26:32]==b'SP548E'):
-                    return data[19:25].hex(':').upper()
+                if mac := cls.response_mac(data):
+                    return mac
                 raise ValueError('Identité SP548E différente')
             raise TimeoutError('SpNet sans réponse')
 

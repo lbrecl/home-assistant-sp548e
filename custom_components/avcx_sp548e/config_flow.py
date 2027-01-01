@@ -1,5 +1,6 @@
-"""Configure by IPv4, optionally verifying a supplied MAC on the first step."""
+"""Find local SP548E controllers or configure manually."""
 import voluptuous as vol
+from homeassistant.components import network
 from homeassistant.config_entries import ConfigFlow
 
 from . import DOMAIN
@@ -10,6 +11,34 @@ class SPFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
     async def async_step_user(self, user_input=None):
+        if user_input is None:
+            try:
+                adapters = await network.async_get_adapters(self.hass)
+                self.found = await self.hass.async_add_executor_job(Client.discover, adapters)
+            except OSError:
+                self.found = {}
+            if not self.found:
+                return await self.async_step_manual()
+        else:
+            mac = user_input["device"]
+            if mac == "manual":
+                return await self.async_step_manual()
+            self.client = Client(self.found[mac], mac)
+            self.experimental = user_input.get("experimental", False)
+            await self.async_set_unique_id(mac)
+            self._abort_if_unique_id_configured()
+            return await self.async_step_confirm()
+        choices = {mac: f"SP548E · {host} · {mac}" for mac, host in self.found.items()}
+        choices["manual"] = "IP / MAC"
+        return self.async_show_form(
+            step_id="user",
+            data_schema=vol.Schema({
+                vol.Required("device", default=next(iter(choices))): vol.In(choices),
+                vol.Optional("experimental", default=False): bool,
+            }),
+        )
+
+    async def async_step_manual(self, user_input=None):
         errors = {}
         if user_input is not None:
             try:
@@ -31,7 +60,7 @@ class SPFlow(ConfigFlow, domain=DOMAIN):
             else:
                 return self._entry()
         return self.async_show_form(
-            step_id="user", errors=errors,
+            step_id="manual", errors=errors,
             data_schema=vol.Schema({
                 vol.Required("host"): str,
                 vol.Optional("mac"): str,

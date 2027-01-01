@@ -28,7 +28,7 @@ class PackageTests(unittest.TestCase):
                          (COMPONENT / "translations/en.json").read_bytes())
         for lang in ("fr", "en"):
             config = json.loads((COMPONENT / f"translations/{lang}.json").read_text())["config"]
-            self.assertEqual(set(config["step"]), {"user", "confirm"})
+            self.assertEqual(set(config["step"]), {"user", "manual", "confirm"})
 
     def test_identity_change(self):
         client = Client("10.0.0.10", "02:00:00:00:00:01")
@@ -46,3 +46,28 @@ class PackageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             plan(dict(cmd="power", value=1), state)
         self.assertEqual(plan(dict(cmd="power", value=0), state)[0][1], [0])
+
+    def test_local_discovery(self):
+        from custom_components.avcx_sp548e.client import DISCOVERY, HEADER
+        adapters = [
+            {"enabled": False, "ipv4": [{"address": "10.1.1.1", "network_prefix": 24}]},
+            {"enabled": True, "ipv4": [{"address": "10.0.0.1", "network_prefix": 23}]},
+        ]
+        packet = HEADER + bytes(3) + b"\x63\0" + bytes.fromhex("020000000001") + b"\0SP548E"
+        peer = ("10.0.1.7", 6454)
+        with patch("socket.socket") as factory:
+            sock = factory.return_value.__enter__.return_value
+            sock.recvfrom.side_effect = [
+                (packet, ("10.1.1.2", 6454)), (packet, ("10.0.1.6", 42)),
+                (packet[:-1], peer), (packet, peer), (packet, peer),
+                (packet.replace(b"\x01\0SP", b"\x02\0SP"), ("10.0.1.8", 6454)),
+                TimeoutError(),
+            ]
+            self.assertEqual(Client.discover(adapters), {
+                "02:00:00:00:00:01": "10.0.1.7", "02:00:00:00:00:02": "10.0.1.8"})
+            sock.sendto.assert_called_once_with(DISCOVERY, ("10.0.1.255", 6454))
+
+    def test_no_enabled_network(self):
+        with patch("socket.socket") as factory:
+            self.assertEqual(Client.discover([]), {})
+            factory.assert_not_called()

@@ -2,17 +2,25 @@
   "config": {
     "step": {
       "user": {
-        "title": "SP548E en Wi-Fi local",
-        "description": "Indique l’adresse IPv4 locale du SP548E. Si tu laisses la MAC vide, vérifie celle détectée à l’étape suivante. Les effets peuvent clignoter. La musique règle son propre niveau.",
+        "title": "Rubans SP548E détectés",
+        "description": "Choisis ton ruban ou sélectionne IP / MAC pour une saisie manuelle. Les effets peuvent clignoter. La musique règle son propre niveau.",
         "data": {
-          "host": "Adresse IPv4",
-          "mac": "MAC Wi-Fi (facultative)",
+          "device": "Ruban",
           "experimental": "Autoriser les effets expérimentaux et la musique"
         }
       },
       "confirm": {
         "title": "Confirmer le SP548E",
         "description": "Vérifie le contrôleur détecté à {host} avec la MAC {mac}. Confirme uniquement si ces informations correspondent à ton ruban."
+      },
+      "manual": {
+        "title": "SP548E en Wi-Fi local",
+        "description": "Si ton ruban n’apparaît pas, vérifie le réseau local. Indique l’adresse IPv4 locale du SP548E. Si tu laisses la MAC vide, vérifie celle détectée à l’étape suivante. Les effets peuvent clignoter. La musique règle son propre niveau.",
+        "data": {
+          "host": "Adresse IPv4",
+          "mac": "MAC Wi-Fi (facultative)",
+          "experimental": "Autoriser les effets expérimentaux et la musique"
+        }
       }
     },
     "error": {

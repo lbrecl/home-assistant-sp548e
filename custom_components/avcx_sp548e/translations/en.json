@@ -2,17 +2,25 @@
   "config": {
     "step": {
       "user": {
-        "title": "SP548E local Wi-Fi",
-        "description": "Enter the local IPv4 address. Leave the MAC blank to verify it on the next screen. Effects may flash. Music sets its own brightness.",
+        "title": "Detected SP548E controllers",
+        "description": "Choose your strip or select IP / MAC for manual setup. Effects may flash. Music sets its own brightness.",
         "data": {
-          "host": "IPv4 address",
-          "mac": "Wi-Fi MAC (optional)",
+          "device": "Strip",
           "experimental": "Allow experimental effects and music"
         }
       },
       "confirm": {
         "title": "Confirm SP548E",
         "description": "Check the controller at {host} with MAC {mac}. Confirm only if it matches your strip."
+      },
+      "manual": {
+        "title": "SP548E local Wi-Fi",
+        "description": "If your strip is missing, check the local network. Enter the local IPv4 address. Leave the MAC blank to verify it on the next screen. Effects may flash. Music sets its own brightness.",
+        "data": {
+          "host": "IPv4 address",
+          "mac": "Wi-Fi MAC (optional)",
+          "experimental": "Allow experimental effects and music"
+        }
       }
     },
     "error": {

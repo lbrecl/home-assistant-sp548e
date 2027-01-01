@@ -17,7 +17,9 @@ Ouvrir la fiche avec le bouton ci-dessus, puis continuer à l’étape 3. Si la 
 
 3. Ouvrir la fiche **AVCX SP548E**, installer puis redémarrer Home Assistant si demandé.
 4. Dans **Paramètres → Appareils et services → Ajouter une intégration**, rechercher **AVCX SP548E**.
-5. Saisir l’adresse IPv4 locale du contrôleur. Laisser le champ MAC vide pour détecter son adresse, la comparer avec celle indiquée par le routeur et confirmer. Une MAC renseignée manuellement est vérifiée avant l’ajout.
+5. Sélectionner le ruban détecté et confirmer son IP et sa MAC. Pour saisir une adresse, choisir **IP / MAC**. Si la liste est vide, le formulaire manuel apparaît directement. Seule l’IPv4 est nécessaire.
+
+La recherche SpNet démarre à l’ouverture de l’assistant. Elle utilise les interfaces IPv4 privées activées dans Home Assistant et dure environ une à trois secondes. Les VLAN, l’isolation Wi-Fi ou un réseau Docker peuvent bloquer la diffusion. Le modèle et le firmware sont vérifiés avant l’ajout. Les entrées existantes restent inchangées.
 
 Une lumière RGB et des capteurs de diagnostic apparaissent. Laisser les effets expérimentaux désactivés pour commencer. Pour mettre à jour le composant, utiliser le Marketplace. Ne pas installer deux copies du même domaine. Sauvegarder Home Assistant avant une migration.
 
