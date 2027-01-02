@@ -44,9 +44,9 @@
     draw() {
       if (!this.config || !this.ha) return;
       const label = document.createElement("label");
-      label.textContent = "Ruban SP548E ";
+      label.textContent = "Lumio · Ruban SP548E ";
       const select = document.createElement("select");
-      select.style.cssText = "width:100%;padding:12px;font:inherit;color:inherit;background:var(--card-background-color)";
+      select.style.cssText = "width:100%;margin-top:8px;border-radius:14px;border:1px solid var(--divider-color);padding:12px;font:inherit;color:inherit;background:var(--card-background-color)";
       select.add(new Option("Choisir un ruban…", ""));
       select.options[0].disabled = true;
       for (const {entity_id: id, device_id: device} of strips(this.ha)) {
@@ -62,18 +62,62 @@
   }
 
   class StripCard extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({mode: "open"}).innerHTML = `
+        <style>
+          :host {display:block;min-width:0}
+          article {
+            --surface:#fffaf0; --panel:#fffdf7; --text:#102e27; --sub:#50635c;
+            --rim:#e8e2d4; --accent:#00634e;
+            --sky:radial-gradient(ellipse at 98% 140%,#ff775f 42%,transparent 43%),linear-gradient(115deg,#ffe1a2,#ffbc5f);
+            background:var(--surface); color:var(--text); padding:12px;
+            border:1px solid var(--rim); border-radius:24px;
+          }
+          article.night {
+            --surface:#070e26; --panel:#101d3c; --text:#f6f7ff; --sub:#bccde6;
+            --rim:#31476e; --accent:#82f6d5;
+            --sky:radial-gradient(ellipse at bottom right,#8b43d9,transparent 55%),linear-gradient(150deg,#102040 48%,#1881a1 62%,#60eedf 66%,#142549 72%);
+          }
+          header {display:flex;align-items:center;gap:6px;padding:3px 4px 12px;font-size:20px;font-weight:800;letter-spacing:-.7px}
+          small {margin-left:auto;font-size:13px;color:var(--accent);letter-spacing:0}
+          section {background:var(--sky);border-radius:18px;display:flex;align-items:center;justify-content:space-between;padding:6px 12px 6px 18px;margin-bottom:10px}
+          strong {min-width:0;overflow-wrap:anywhere;font-size:23px;line-height:1.15;letter-spacing:-.6px}
+          .night strong {text-shadow:0 1px 5px #071432}
+          img {width:32%;max-width:100px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 5px 7px #532c963d)}
+          .off img {filter:grayscale(.85);opacity:.75}
+          slot {display:block;--ha-card-background:var(--panel);--card-background-color:var(--panel);
+            --ha-card-border-radius:16px;--ha-card-border-color:var(--rim);--primary-text-color:var(--text);
+            --secondary-text-color:var(--sub);--primary-color:var(--accent);--paper-item-icon-color:var(--accent)}
+        </style>
+        <article><header><svg aria-hidden="true" width="26" height="26" viewBox="0 0 40 40" style="vertical-align:middle;flex:none"><defs><linearGradient id="lumioRibbon" x1="25%" y1="0%" x2="53%" y2="100%"><stop stop-color="#35e7bf"/><stop offset=".45" stop-color="#04ccea"/><stop offset=".74" stop-color="#277afa"/><stop offset="1" stop-color="#9d47fc"/></linearGradient></defs><path d="M17 3C11 9 2 28 3 33Q4 40 21 36C44 42 43 20 24 26L10 31C12 23 25 -1 17 3Z M16 34C32 26 39 31 30 34Q25 36 16 34Z" fill-rule="evenodd" fill="url(#lumioRibbon)"/></svg> Lumio <small></small></header>
+        <section><strong></strong><img alt="" src="/avcx_sp548e/pop.png"></section><slot></slot></article>`;
+      this.panel = this.shadowRoot.querySelector("article");
+    }
+    appearance(light) {
+      const state = light && this.ha.states[light.entity_id];
+      const dark = this.ha.themes?.darkMode ?? matchMedia("(prefers-color-scheme: dark)").matches;
+      this.panel.classList.toggle("night", dark);
+      this.panel.classList.toggle("off", state?.state !== "on");
+      this.panel.querySelector("strong").textContent = state?.attributes.friendly_name || "SP548E";
+      const level = state?.attributes.brightness;
+      this.panel.querySelector("small").textContent = state?.state === "on"
+        ? "Allumé" + (Number.isFinite(level) ? " · " + Math.round(level * 100 / 255) + " %" : "")
+        : state?.state === "off" ? "Éteint" : light ? "Hors ligne" : "";
+    }
     static getConfigElement() { return document.createElement(tag + "-editor"); }
     static getStubConfig(hass) {
       const devices = strips(hass);
       return devices.length === 1 ? {device: devices[0].device_id} : {};
     }
-    getCardSize() { return 7 + (this.rows || 0); }
+    getCardSize() { return 10 + (this.rows || 0); }
     setConfig(config) { this.config = config; this.draw(); }
     set hass(hass) { this.ha = hass; this.draw(); }
     draw() {
       if (!this.ha || !this.config) return;
       const {states, entities} = this.ha;
       const light = strips(this.ha).find(e => e.device_id === this.config.device);
+      this.appearance(light);
       const ready = id => states[id] && !["unknown", "unavailable"].includes(states[id].state);
       if (!light || !ready(light.entity_id)) {
         this.key = null;
@@ -109,7 +153,7 @@
   customElements.define(tag + "-editor", Editor);
   customElements.define(tag, StripCard);
   (window.customCards ||= []).push({
-    type: tag, name: "AVCX SP548E", preview: true,
+    type: tag, name: "Lumio SP548E", preview: true,
     description: "Cinq ambiances, extinction et commandes adaptées au mode du ruban.",
   });
 })();

@@ -51,8 +51,9 @@ async def _register_card(hass, _domain):
 
     url = "/avcx_sp548e/card.js"
     path = str(Path(__file__).with_name("card.js"))
-    await hass.http.async_register_static_paths([StaticPathConfig(url, path, False)])
-    add_extra_js_url(hass, url + "?v=1.5.0")
+    await hass.http.async_register_static_paths([StaticPathConfig(url, path, False),
+        StaticPathConfig("/avcx_sp548e/pop.png", str(Path(path).parent / "brand" / "pop.png"), False)])
+    add_extra_js_url(hass, url + "?v=1.5.1")
 
 
 async def async_setup(hass, config):

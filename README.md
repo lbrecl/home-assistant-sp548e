@@ -1,4 +1,4 @@
-# AVCX SP548E pour Home Assistant
+# Lumio SP548E pour Home Assistant
 
 Pilote un contrôleur de ruban LED **SP548E** déjà connecté au Wi-Fi. Après installation, Home Assistant dialogue directement avec le contrôleur sur le réseau local. Le Mac, Node-RED et BanlanX peuvent rester fermés.
 
@@ -6,7 +6,7 @@ Intégration communautaire indépendante. Le profil testé est le SP548E SPI RGB
 
 ## Installation depuis le Marketplace
 
-[![Ouvrir AVCX SP548E dans le Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=lbrecl&repository=home-assistant-sp548e&category=integration)
+[![Ouvrir Lumio SP548E dans le Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=lbrecl&repository=home-assistant-sp548e&category=integration)
 
 Ouvrir la fiche avec le bouton ci-dessus, puis continuer à l’étape 3. Si la redirection ne fonctionne pas, utiliser le dépôt GitHub comme suit.
 
@@ -15,17 +15,19 @@ Ouvrir la fiche avec le bouton ci-dessus, puis continuer à l’étape 3. Si la 
 
    `https://github.com/lbrecl/home-assistant-sp548e`
 
-3. Ouvrir la fiche **AVCX SP548E**, installer puis redémarrer Home Assistant si demandé.
-4. Dans **Paramètres → Appareils et services → Ajouter une intégration**, rechercher **AVCX SP548E**.
+3. Ouvrir la fiche **Lumio SP548E**, installer puis redémarrer Home Assistant si demandé.
+4. Dans **Paramètres → Appareils et services → Ajouter une intégration**, rechercher **Lumio SP548E**.
 5. Sélectionner le ruban détecté et confirmer son IP et sa MAC. Pour saisir une adresse, choisir **IP / MAC**. Si la liste est vide, le formulaire manuel apparaît directement. Seule l’IPv4 est nécessaire.
 
 La recherche SpNet démarre à l’ouverture de l’assistant. Elle utilise les interfaces IPv4 privées activées dans Home Assistant et dure environ une à trois secondes. Les VLAN, l’isolation Wi-Fi ou un réseau Docker peuvent bloquer la diffusion. Le modèle et le firmware sont vérifiés avant l’ajout. Les entrées existantes restent inchangées.
 
 Une lumière RGB et des capteurs de diagnostic apparaissent. Laisser les effets expérimentaux désactivés pour commencer. Pour mettre à jour le composant, utiliser le Marketplace. Ne pas installer deux copies du même domaine. Sauvegarder Home Assistant avant une migration.
 
-## Carte intégrée · v1.5.0
+## Carte intégrée · v1.5.1
 
-Après mise à jour, redémarrer Home Assistant puis actualiser le navigateur ou rouvrir Companion. Dans un tableau de bord modifiable, choisir **Modifier → Ajouter une carte → Par carte** et rechercher **AVCX SP548E**. Sélectionner le ruban si plusieurs sont présents et enregistrer. L’intégration charge la carte localement. Aucune ressource externe ni saisie YAML.
+Lumio reprend le thème clair ou sombre du tableau de bord. Le bandeau présente le nom, l’état et la luminosité du ruban. Les tuiles restent natives.
+
+Après mise à jour, redémarrer Home Assistant puis actualiser le navigateur ou rouvrir Companion. Dans un tableau de bord modifiable, choisir **Modifier → Ajouter une carte → Par carte** et rechercher **Lumio SP548E**. Sélectionner le ruban si plusieurs sont présents et enregistrer. L’intégration charge la carte localement. Aucune ressource externe ni saisie YAML.
 
 La carte suit l’identifiant de l’appareil pour retrouver la lumière, même si son nom change. Toucher la tuile pour accéder aux effets si l’option expérimentale est active. Les commandes facultatives suivent le mode et l’effet. Elles restent visibles comme indisponibles dans la fiche système de l’appareil. Les cinq ambiances rappellent une couleur fixe et une luminosité. Extinction éteint le ruban.
 

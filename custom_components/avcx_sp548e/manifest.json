@@ -1,6 +1,6 @@
 {
   "domain": "avcx_sp548e",
-  "name": "AVCX SP548E",
+  "name": "Lumio SP548E",
   "after_dependencies": [
     "bluetooth"
   ],
@@ -13,5 +13,5 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/lbrecl/home-assistant-sp548e/issues",
   "requirements": [],
-  "version": "1.5.0"
+  "version": "1.5.1"
 }

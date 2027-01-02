@@ -19,7 +19,7 @@ class PackageTests(unittest.TestCase):
         repo = RepositoryManifest.from_dict(json.loads((ROOT / "hacs.json").read_text()))
         self.assertEqual(repo.homeassistant, "2026.11.0")
         self.assertFalse(repo.content_in_root)
-        self.assertEqual(repo.name, "AVCX SP548E")
+        self.assertEqual(repo.name, "Lumio SP548E")
         manifest = json.loads((COMPONENT / "manifest.json").read_text())
         self.assertTrue(manifest["config_flow"])
         self.assertEqual(manifest["codeowners"], ["@lbrecl"])
@@ -34,6 +34,7 @@ class PackageTests(unittest.TestCase):
         manifest = json.loads((COMPONENT / "manifest.json").read_text())
         self.assertIn("?v=" + manifest["version"], (COMPONENT / "__init__.py").read_text())
         card = (COMPONENT / "card.js").read_text()
+        self.assertTrue((COMPONENT / "brand/pop.png").is_file())
         self.assertIn("window.customCards", card)
         self.assertIn("getStubConfig", card)
 
